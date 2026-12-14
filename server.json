@@ -1,8 +1,8 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.carteira-de-investimentos/carteira-advisor-mcp",
   "title": "Carteira Advisor",
-  "description": "Read-only access to Carteira Advisor client portfolios: wallets, positions, returns, risk, liquidity and dividends.",
+  "description": "Read-only access to Carteira Advisor portfolios: clients, wallets, positions, returns and risk.",
   "version": "1.0.0",
   "websiteUrl": "https://carteiraadvisor.com",
   "repository": {
@@ -13,12 +13,16 @@
     {
       "src": "https://raw.githubusercontent.com/carteira-de-investimentos/carteira-advisor-mcp/main/assets/logo-512.png",
       "mimeType": "image/png",
-      "sizes": ["512x512"]
+      "sizes": [
+        "512x512"
+      ]
     },
     {
       "src": "https://raw.githubusercontent.com/carteira-de-investimentos/carteira-advisor-mcp/main/assets/logo.svg",
       "mimeType": "image/svg+xml",
-      "sizes": ["any"]
+      "sizes": [
+        "any"
+      ]
     }
   ],
   "remotes": [
