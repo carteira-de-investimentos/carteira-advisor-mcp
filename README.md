@@ -103,12 +103,12 @@ Todas as tools são somente leitura.
 - Toda chamada de tool fica registrada em log de auditoria.
 - Limite de 120 chamadas por minuto por usuário.
 
-Política de privacidade: <https://www.carteiradeinvestimentos.com/politica-de-privacidade>
+Política de privacidade: <https://carteiraadvisor.com.br/politica-de-privacidade>
 
 ## Suporte
 
 - E-mail: [contato@carteiraadvisor.com](mailto:contato@carteiraadvisor.com)
-- Site: <https://carteiraadvisor.com>
+- Site: <https://carteiraadvisor.com.br>
 
 ---
 
