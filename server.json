@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.carteira-de-investimentos/carteira-advisor-mcp",
+  "title": "Carteira Advisor",
+  "description": "Read-only access to Carteira Advisor client portfolios: wallets, positions, returns, risk, liquidity and dividends.",
+  "version": "1.0.0",
+  "websiteUrl": "https://carteiraadvisor.com",
+  "repository": {
+    "url": "https://github.com/carteira-de-investimentos/carteira-advisor-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/carteira-de-investimentos/carteira-advisor-mcp/main/assets/logo-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://raw.githubusercontent.com/carteira-de-investimentos/carteira-advisor-mcp/main/assets/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api-prod.carteiradeinvestimentos.com/v1/trade-rules/mcp"
+    }
+  ]
+}
