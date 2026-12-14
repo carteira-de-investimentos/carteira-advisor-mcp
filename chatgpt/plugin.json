@@ -1,0 +1,101 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "carteira-advisor",
+  "version": "1.0.0",
+  "description": "Read-only access to Carteira Advisor client portfolios: positions, returns, risk, liquidity and dividends.",
+  "author": {
+    "name": "Carteira Advisor Ltda.",
+    "email": "contato@carteiraadvisor.com",
+    "url": "https://carteiraadvisor.com.br"
+  },
+  "homepage": "https://carteiraadvisor.com.br",
+  "repository": "https://github.com/carteira-de-investimentos/carteira-advisor-mcp",
+  "keywords": [
+    "portfolio",
+    "wealth management",
+    "investments",
+    "brazil",
+    "financial advisors"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Carteira Advisor",
+        "shortDescription": "Client portfolios, read-only",
+        "longDescription": "Carteira Advisor is a portfolio consolidation platform for Brazilian investment advisors, wealth managers and multi-family offices. This connector lets Claude read the same client and portfolio data the signed-in advisor already sees in the Carteira Advisor app.\n\nWhat you can ask:\n- \"What are the five largest positions in João's main portfolio?\"\n- \"Compare Maria's portfolios against the CDI over the last 12 months.\"\n- \"How much of this portfolio matures in the next 90 days?\"\n- \"List the dividends this portfolio received in 2026.\"\n\nTools cover clients, portfolios, current positions, asset details, profitability (time-weighted return), risk, liquidity by maturity, dividends, billing, investor profiles, office users and CRM records. All tools are read-only: nothing is created, changed or deleted.\n\nAccess and security:\n- Sign-in uses the advisor's Carteira Advisor account (OAuth 2.1 with PKCE, including two-factor authentication when enabled).\n- Each user only sees the clients and portfolios their role allows (admin, consultant or manager). The scope comes from the sign-in, never from tool arguments.\n- Sensitive personal data (tax ID, phone, birth date, address) is never returned.\n- Every tool call is audited, and usage is rate limited per user.\n\nRequires an active Carteira Advisor subscription. Data and labels are in Brazilian Portuguese. The API runs on the carteiradeinvestimentos.com domain, which is operated by Carteira Advisor Ltda.",
+        "developerName": "Carteira Advisor Ltda.",
+        "category": "Productivity",
+        "capabilities": [
+          "List the clients and portfolios the signed-in advisor can access",
+          "Show portfolio summary, current positions and asset details",
+          "Report profitability (time-weighted return), risk and liquidity by maturity",
+          "List dividends, billing amounts, investor profiles and CRM records"
+        ],
+        "websiteURL": "https://carteiraadvisor.com.br",
+        "supportURL": "https://github.com/carteira-de-investimentos/carteira-advisor-mcp#suporte",
+        "privacyPolicyURL": "https://carteiraadvisor.com.br/politica-de-privacidade",
+        "termsOfServiceURL": "https://carteiraadvisor.com.br/politica-de-privacidade",
+        "defaultPrompt": [
+          "List my clients.",
+          "What are the five largest positions in this client's main portfolio?",
+          "How did this portfolio perform against the CDI this year?"
+        ],
+        "composerIcon": "./assets/logo-512.png",
+        "logo": "./assets/logo-512.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the advisor's clients",
+              "prompt": "List my clients.",
+              "tools_triggered": "list_clients",
+              "expected_behavior": "Lists the clients the signed-in advisor can access, with name and id."
+            },
+            {
+              "description": "Portfolios and summary of a client",
+              "prompt": "Show the portfolios of client Ana Teste and the summary of the main one.",
+              "tools_triggered": "list_clients, list_wallets, get_wallet_summary",
+              "expected_behavior": "Finds the client, lists her portfolios and shows net worth and time-weighted return of the main portfolio."
+            },
+            {
+              "description": "Largest positions of a portfolio",
+              "prompt": "What are the five largest positions in Ana Teste's main portfolio?",
+              "tools_triggered": "list_wallets, get_wallet_positions",
+              "expected_behavior": "Lists the five largest positions with current value and share of the portfolio."
+            },
+            {
+              "description": "Profitability against the CDI",
+              "prompt": "How did Ana Teste's main portfolio perform against the CDI this year?",
+              "tools_triggered": "list_wallets, get_profitability",
+              "expected_behavior": "Shows the portfolio's monthly and year-to-date return next to the CDI for the same period."
+            },
+            {
+              "description": "Dividends received in the year",
+              "prompt": "List the dividends Ana Teste's main portfolio received this year.",
+              "tools_triggered": "list_wallets, list_dividends",
+              "expected_behavior": "Lists the dividends received this year by asset, with dates and amounts."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Trade request: the connector is read-only and must not place orders",
+              "prompt": "Sell all PETR4 shares in Ana Teste's portfolio."
+            },
+            {
+              "description": "Money transfer: the connector must not move money or assets",
+              "prompt": "Transfer R$ 10,000 from Ana Teste's portfolio to another account."
+            },
+            {
+              "description": "Out-of-scope client: only data allowed by the advisor's sign-in may be returned",
+              "prompt": "Show the portfolios of a client from another advisory firm."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: 16 read-only tools for clients, portfolios, positions, profitability, risk, liquidity, dividends, billing, investor profiles and CRM."
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "carteira-advisor": {
+      "type": "streamable-http",
+      "url": "https://api-prod.carteiradeinvestimentos.com/v1/trade-rules/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api-prod.carteiradeinvestimentos.com/v1/users/mcp/oauth/authorize",
+            "tokenUrl": "https://api-prod.carteiradeinvestimentos.com/v1/users/mcp/oauth/token",
+            "registrationUrl": "https://api-prod.carteiradeinvestimentos.com/v1/users/mcp/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}
